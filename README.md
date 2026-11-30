@@ -13,34 +13,7 @@ architecture and questions evolved.
 
 ## Architecture at a glance
 
-```mermaid
-flowchart TB
-    client[Clients / external load generator]
-    placement[Versioned organisation placement]
-
-    client --> placement
-
-    subgraph sg1[Shard group 1]
-        direction LR
-        svc1[Stateless Go replicas]
-        db1[(PostgreSQL authority 1)]
-        svc1 --> db1
-    end
-
-    subgraph sg2[Shard group 2]
-        direction LR
-        svc2[Stateless Go replicas]
-        db2[(PostgreSQL authority 2)]
-        svc2 --> db2
-    end
-
-    placement --> svc1
-    placement --> svc2
-
-    obs[Telemetry / measurement]
-    svc1 -.-> obs
-    svc2 -.-> obs
-```
+![Alloca-Go architecture showing versioned organisation placement, two shard groups with stateless Go replicas and independent PostgreSQL authorities, and shared telemetry](docs/images/architecture-at-a-glance.svg)
 
 A **shard group** is one independently writable PostgreSQL authority plus compatible stateless
 service replicas bound to it. Adding service replicas and adding writable database authorities are

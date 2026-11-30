@@ -18,8 +18,8 @@
     <text x="252" y="253" font-size="21" font-weight="700" fill="#1e40af">Shard group 1</text>
     <text x="708" y="253" font-size="21" font-weight="700" fill="#1e40af">Shard group 2</text>
     <g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
-      <path d="M440 168 V195 H252 V278"/>
-      <path d="M520 168 V195 H708 V278"/>
+      <path d="M440 168 V195 H155 V278"/>
+      <path d="M520 168 V195 H805 V278"/>
     </g>
     <rect x="100" y="280" width="304" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
     <rect x="556" y="280" width="304" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>

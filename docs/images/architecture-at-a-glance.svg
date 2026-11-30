@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" role="img" aria-labelledby="title desc">
+  <title id="title">Alloca-Go architecture at a glance</title>
+  <desc id="desc">Clients or external load generator reach versioned organisation placement, which routes to stateless Go replicas in either shard group. Each group has its own independently writable PostgreSQL authority. Both groups emit telemetry to a shared measurement layer.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
+    <marker id="telemetry-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="648" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#0f172a">
+    <rect x="300" y="28" width="360" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="480" y="62" font-size="19" font-weight="600">Clients / external load generator</text>
+    <path d="M480 84 V110" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <rect x="290" y="112" width="380" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="480" y="146" font-size="19" font-weight="600">Versioned organisation placement</text>
+
+    <rect x="48" y="220" width="408" height="302" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="504" y="220" width="408" height="302" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="252" y="253" font-size="21" font-weight="700" fill="#1e40af">Shard group 1</text>
+    <text x="708" y="253" font-size="21" font-weight="700" fill="#1e40af">Shard group 2</text>
+    <g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M440 168 V195 H252 V278"/>
+      <path d="M520 168 V195 H708 V278"/>
+    </g>
+    <rect x="100" y="280" width="304" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="556" y="280" width="304" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="252" y="319" font-size="20" font-weight="600">Stateless Go replicas</text>
+    <text x="708" y="319" font-size="20" font-weight="600">Stateless Go replicas</text>
+    <g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M252 346 V392"/>
+      <path d="M708 346 V392"/>
+    </g>
+
+    <g fill="#d1fae5" stroke="#047857" stroke-width="1.5">
+      <path d="M112 410 C112 387 392 387 392 410 V470 C392 493 112 493 112 470 Z"/>
+      <ellipse cx="252" cy="410" rx="140" ry="17" fill="#a7f3d0"/>
+      <path d="M568 410 C568 387 848 387 848 410 V470 C848 493 568 493 568 470 Z"/>
+      <ellipse cx="708" cy="410" rx="140" ry="17" fill="#a7f3d0"/>
+    </g>
+    <text x="252" y="455" font-size="19" font-weight="600" fill="#064e3b">PostgreSQL authority 1</text>
+    <text x="708" y="455" font-size="19" font-weight="600" fill="#064e3b">PostgreSQL authority 2</text>
+
+    <g fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#telemetry-arrow)">
+      <path d="M404 313 H434 V550 H435 V574"/>
+      <path d="M556 313 H526 V550 H525 V574"/>
+    </g>
+    <rect x="300" y="576" width="360" height="48" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="480" y="606" font-size="19" font-weight="600" fill="#78350f">Telemetry / measurement</text>
+  </g>
+</svg>
